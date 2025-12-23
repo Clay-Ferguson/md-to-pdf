@@ -2,6 +2,8 @@
 
 A shell-based toolset for converting a collection of Markdown files into a professionally formatted PDF document. This project uses Pandoc with XeLaTeX to produce high-quality PDFs with support for LaTeX math equations, Mermaid diagrams, and an automatic glossary linking system.
 
+This is a template project which contains an example document which happens to be an introduction to Calculus, but to use this project you should first verify that it works by generating the calculus PDF, and then delete the Calculus markdown files and replace with your own mark down. Another approach would be to Simply paste the shell Scripts, YAML, and LUA files from the root of this project into your own project with markdown files, and that will work as well because those are the only files you need to generate PDFs from your markdown.
+
 ## Overview
 
 This project provides a complete workflow for:
