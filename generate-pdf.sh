@@ -82,6 +82,17 @@ if ! command -v mermaid-filter &> /dev/null; then
     fi
 fi
 
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Generate the _index.md file from all markdown files
+echo "Generating _index.md from markdown files..."
+"$SCRIPT_DIR/generate-index.sh"
+if [ $? -ne 0 ]; then
+    echo "Error: Failed to generate _index.md"
+    exit 1
+fi
+
 # Check if _index.md exists
 if [ ! -f "_index.md" ]; then
     echo "Error: _index.md not found in the current directory."

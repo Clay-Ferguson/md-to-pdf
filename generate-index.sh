@@ -71,6 +71,12 @@ process_directory "."
 # Move temp file to output
 mv "$TEMP_FILE" "$OUTPUT_FILE"
 
+# Post-process: Fix relative paths in markdown links
+# Strips leading ../ sequences from markdown link URLs
+# e.g., ![](../img/foo.png) becomes ![](img/foo.png)
+# e.g., [link](../../docs/bar.md) becomes [link](docs/bar.md)
+sed -i -E 's/\]\((\.\.\/)+/\](/g' "$OUTPUT_FILE"
+
 echo "Done! Generated $OUTPUT_FILE with all markdown content."
 echo ""
 echo "Files included:"
