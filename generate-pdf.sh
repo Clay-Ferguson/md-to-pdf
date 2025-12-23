@@ -85,12 +85,18 @@ fi
 # Get the directory where this script is located
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Generate the _index.md file from all markdown files
-echo "Generating _index.md from markdown files..."
-"$SCRIPT_DIR/generate-index.sh"
-if [ $? -ne 0 ]; then
-    echo "Error: Failed to generate _index.md"
-    exit 1
+# Ask user if they want to regenerate the index file
+read -p "Would you like to regenerate _index.md from markdown files? (y/n): " response
+
+if [[ "$response" =~ ^[Yy]$ ]]; then
+    echo "Generating _index.md from markdown files..."
+    "$SCRIPT_DIR/generate-index.sh"
+    if [ $? -ne 0 ]; then
+        echo "Error: Failed to generate _index.md"
+        exit 1
+    fi
+else
+    echo "Skipping _index.md generation..."
 fi
 
 # Check if _index.md exists
